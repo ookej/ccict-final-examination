@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>CCICT | Final Examination Portal</title>
+<style>
+:root{--navy:#10243a;--navy2:#183653;--gold:#c9a45c;--paper:#f5f7fa;--ink:#17283b;--muted:#64748b;--line:#dce3eb;--red:#b45353}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:17px 24px;border-bottom:4px solid var(--gold)}
+.header-inner{max-width:1080px;margin:auto;display:flex;align-items:center;gap:14px}
+.seal{width:48px;height:48px;border:1px solid #d7bd83;border-radius:50%;display:grid;place-items:center;color:#e4cb91;font-weight:800;font-size:13px;flex-shrink:0}
+.brand{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#d7bd83}.brand-title{font-size:18px;font-weight:700;margin-top:4px}
+main{max-width:900px;margin:30px auto;padding:0 18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #10243a0b;overflow:hidden}
+.panel-head{padding:23px 26px;border-bottom:1px solid var(--line);background:linear-gradient(120deg,#fff,#f7f9fc)}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.6px;color:#8b6b2e;text-transform:uppercase}
+h1{font-size:clamp(22px,4vw,31px);margin:8px 0 7px;color:var(--navy)}
+.subtitle{color:var(--muted);line-height:1.55;margin:0}
+.content{padding:25px 26px}
+.statusbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;background:#f1f5f9;border:1px solid var(--line);border-radius:8px;font-size:12px;color:#475569;margin-bottom:22px}
+.section-title{font-size:15px;font-weight:800;margin:0 0 13px;color:var(--navy)}
+.instructions{padding:17px 19px;background:#f8fafc;border:1px solid var(--line);border-radius:9px}
+.instructions ol{padding-left:20px;margin:10px 0 0;line-height:1.75;color:#34465a;font-size:14px}
+.warning{margin-top:14px;border-left:3px solid var(--gold);padding:10px 13px;background:#fffaf0;color:#675127;font-size:13px;line-height:1.5}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:23px 0}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input,select{width:100%;padding:13px 14px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:white}
+input:focus,select:focus{outline:3px solid #c9a45c44;border-color:var(--gold)}
+button{border:0;border-radius:7px;padding:13px 18px;background:var(--navy);color:#fff;font-weight:750;font-size:14px;cursor:pointer}
+button:hover{background:var(--navy2)}button.secondary{background:#e8edf3;color:var(--navy)}button.secondary:hover{background:#dce5ee}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
+.hidden{display:none!important}
+.exam-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--red);background:#fff1f1;border:1px solid #f2d1d1;padding:9px 13px;border-radius:7px}
+.progress{height:6px;background:#e7edf3;border-radius:20px;overflow:hidden;margin:10px 0 22px}.progress span{display:block;width:100%;height:100%;background:var(--gold)}
+.question{border:1px solid var(--line);border-radius:10px;padding:21px;background:#fff}
+.question-label{font-size:11px;letter-spacing:1px;color:#8b6b2e;font-weight:800}
+.question h2{font-size:18px;line-height:1.55;margin:12px 0;color:var(--navy)}
+.code{background:#10243a;color:#d9e8f8;padding:16px;border-radius:7px;font-family:Consolas,monospace;font-size:13px;line-height:1.7;overflow:auto}
+.options{display:grid;gap:10px;margin-top:18px}.option{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:7px;cursor:pointer;font-size:14px}.option:hover{background:#f8fafc}.option input{width:auto}
+.exam-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.monitor{font-size:12px;color:var(--muted)}.monitor strong{color:var(--red)}
+.processing{text-align:center;padding:55px 20px}.spinner{width:34px;height:34px;border:3px solid #e5eaf0;border-top-color:var(--gold);border-radius:50%;margin:0 auto 17px;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.certificate-wrap{padding:22px;background:#f1f4f8}
+.certificate{background:#fff;border:7px double #b99a56;padding:clamp(22px,5vw,52px);text-align:center;position:relative}
+.cert-kicker{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#8b6b2e;font-weight:800}
+.cert-title{font-family:Georgia,serif;font-size:clamp(28px,5vw,42px);color:var(--navy);margin:16px 0 4px}
+.cert-rule{width:90px;height:2px;background:var(--gold);margin:20px auto}
+.cert-name{font-family:Georgia,serif;font-size:clamp(25px,4vw,36px);color:#8b6b2e;border-bottom:1px solid #d7c18f;display:inline-block;padding:0 15px 9px;margin:14px 0}
+.cert-copy{max-width:620px;margin:15px auto;line-height:1.8;color:#425267;font-size:15px}
+.cert-highlight{font-size:22px;font-weight:800;color:var(--navy);margin:17px 0}
+.cert-subject{font-size:12px;color:#66758a;line-height:1.7}
+.signatures{display:flex;justify-content:space-around;gap:20px;margin:34px auto 0;max-width:650px;flex-wrap:wrap}
+.sig{min-width:190px;border-top:1px solid #8c9aaa;padding-top:9px;font-size:12px;color:#56657a}.sig strong{display:block;color:var(--navy);font-size:14px;margin-bottom:3px}
+footer{text-align:center;padding:25px 15px;color:#8793a3;font-size:11px}
+@media(max-width:600px){.fields{grid-template-columns:1fr}.content,.panel-head{padding:20px}.seal{width:40px;height:40px}.brand-title{font-size:15px}}
+@media print{body{background:white}.no-print,header,footer{display:none!important}main{max-width:none;margin:0;padding:0}.panel{border:0;box-shadow:none}.certificate-wrap{padding:0;background:white}.certificate{min-height:92vh;display:flex;flex-direction:column;justify-content:center}.panel-head{display:none}.content{padding:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="seal">CCI<br>CTU</div>
+    <div><div class="brand">College of Computer, Information and Communications Technology</div><div class="brand-title">Official Final Examination Portal</div></div>
+  </div>
+</header>
+<main>
+<section class="panel" id="intro">
+  <div class="panel-head"><div class="eyebrow">Academic Assessment • Final Examination</div><h1>Final Examination</h1>
+  <p class="subtitle"><strong>IT Audit and Controls</strong> &amp; <strong>IS Strategy, Management and Acquisition</strong><br>Fourth-Year Students</p></div>
+  <div class="content">
+    <div class="statusbar"><span>EXAMINATION MODE: PROCTORED</span><span>STATUS: READY TO BEGIN</span><span>ATTEMPTS: 1</span></div>
+    <h2 class="section-title">Examination Instructions</h2>
+    <div class="instructions">
+      <p style="margin:0;font-size:14px;color:#34465a">Read all instructions carefully before proceeding. By starting the examination, you acknowledge the examination protocols.</p>
+      <ol>
+        <li>Keep your camera turned on and remain visible throughout the examination session.</li>
+        <li>Do not switch tabs, open other browser windows, or access external resources.</li>
+        <li>Tab changes and loss of browser focus may be detected and recorded by the examination interface.</li>
+        <li>Do not refresh, close, or navigate away from the examination page after starting.</li>
+        <li>Read the question carefully and select one answer before submitting.</li>
+        <li>Once submitted, your response is final. Please wait while the system verifies your submission.</li>
+      </ol>
+      <div class="warning"><strong>Proctoring notice:</strong> This page can register browser tab visibility and focus changes locally. It does not access your camera, record video, or transmit monitoring data.</div>
+    </div>
+    <form id="studentForm">
+      <div class="fields">
+        <div><label for="fullname">Complete Name</label><input id="fullname" name="fullname" autocomplete="name" placeholder="Enter your complete name" required maxlength="100"></div>
+        <div><label for="section">Section</label><input id="section" name="section" placeholder="Enter your section" required maxlength="40"></div>
+      </div>
+      <div class="btnrow"><button type="submit">Acknowledge &amp; Start Examination</button></div>
+      <p class="note">Please ensure that your name and section are correct before proceeding.</p>
+    </form>
+  </div>
+</section>
+
+<section class="panel hidden" id="exam">
+  <div class="panel-head"><div class="eyebrow">Secure Assessment Session</div><h1>Final Examination</h1><p class="subtitle" id="studentLine"></p></div>
+  <div class="content">
+    <div class="exam-top"><div class="statusbar" style="margin:0"><span>QUESTION 1 OF 1</span><span>POINTS: 100</span></div><div class="timer" id="timer">TIME REMAINING: 10:00</div></div>
+    <div class="progress"><span></span></div>
+    <div class="question">
+      <div class="question-label">QUESTION 01 • SYSTEMS LOGIC &amp; ANALYSIS</div>
+      <h2>A mission-critical information system executes the following sequence. Assume that the system is functioning exactly as specified and that no external process modifies the variables.</h2>
+      <div class="code">INITIALIZE x = 4<br>INITIALIZE y = 2<br><br>REPEAT WHILE x &gt; y:<br>&nbsp;&nbsp;&nbsp;&nbsp;x = x - 1<br><br>OUTPUT: x + y</div>
+      <p style="font-size:14px;color:#526176;line-height:1.6">Based on the control flow above, what value is ultimately produced by the system?</p>
+      <div class="options">
+        <label class="option"><input type="radio" name="answer" value="A" required> A. 4</label>
+        <label class="option"><input type="radio" name="answer" value="B"> B. 5</label>
+        <label class="option"><input type="radio" name="answer" value="C"> C. 6</label>
+        <label class="option"><input type="radio" name="answer" value="D"> D. The system enters an infinite loop</label>
+      </div>
+    </div>
+    <div class="exam-foot"><div class="monitor">Focus events registered: <strong id="focusCount">0</strong></div><button id="submitExam">Submit Final Examination</button></div>
+    <p class="note">Review your answer. Submission cannot be undone.</p>
+  </div>
+</section>
+
+<section class="panel hidden" id="processing"><div class="processing"><div class="spinner"></div><h1 style="font-size:23px">Verifying Examination Submission</h1><p class="subtitle">Please do not close this window.<br>Generating your official examination record...</p></div></section>
+
+<section class="panel hidden" id="reveal">
+  <div class="panel-head no-print"><div class="eyebrow">Assessment Record • Successfully Processed</div><h1>Examination Completed</h1><p class="subtitle">Your final examination submission has been received.</p></div>
+  <div class="certificate-wrap"><div class="certificate" id="certificate">
+    <div class="cert-kicker">College of Computer, Information and Communications Technology</div>
+    <div class="cert-title">Certificate of<br>Semester Completion</div>
+    <div class="cert-rule"></div>
+    <div style="font-size:14px;color:#66758a">This certificate is proudly presented to</div>
+    <div class="cert-name" id="certName">Student Name</div>
+    <div class="cert-copy">In recognition of completing the final examination and successfully reaching the conclusion of this semester. Your persistence through projects, activities, deadlines, and challenges has brought you to this important milestone.</div>
+    <div class="cert-highlight">Congratulations, Future Professionals! 🎓</div>
+    <div class="cert-copy">You came prepared for an examination, but today, your only task is to celebrate how far you've come. Your next chapter awaits: <strong>Internship</strong> — the opportunity to apply what you've learned, gain real-world experience, and take another step toward graduation.</div>
+    <div class="cert-subject"><strong>IT Audit and Controls</strong><br><strong>IS Strategy, Management and Acquisition</strong><br>Final Examination • <span id="certSection"></span></div>
+    <div class="signatures"><div class="sig"><strong>Christian Jake Roque</strong>Instructor</div><div class="sig"><strong>December 2026</strong>Semester Milestone</div></div>
+    <div class="cert-rule"></div><div class="cert-kicker">Your next chapter starts now.</div>
+  </div></div>
+  <div class="content no-print"><div class="btnrow"><button onclick="window.print()">Print / Save Certificate as PDF</button><button class="secondary" onclick="location.reload()">Close Session</button></div><p class="note">To save a PDF, choose “Save as PDF” in your browser's print destination.</p></div>
+</section>
+</main>
+<footer>Academic Assessment Interface • CCICT • All examination records remain within this browser session.</footer>
+<script>
+const intro=document.getElementById('intro'), exam=document.getElementById('exam'), processing=document.getElementById('processing'), reveal=document.getElementById('reveal');
+let focusEvents=0, started=false, remaining=600, timerHandle;
+function show(el){[intro,exam,processing,reveal].forEach(x=>x.classList.add('hidden'));el.classList.remove('hidden');}
+document.getElementById('studentForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=document.getElementById('fullname').value.trim(), section=document.getElementById('section').value.trim();
+ if(!name||!section)return;
+ document.getElementById('studentLine').textContent=name+' • '+section;
+ started=true;show(exam);timerHandle=setInterval(()=>{
+  remaining--;const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');
+  document.getElementById('timer').textContent='TIME REMAINING: '+m+':'+s;
+  if(remaining<=0){clearInterval(timerHandle);finish();}
+ },1000);
+});
+document.addEventListener('visibilitychange',()=>{if(started&&!document.hidden){focusEvents++;document.getElementById('focusCount').textContent=focusEvents;}});
+window.addEventListener('blur',()=>{if(started){focusEvents++;document.getElementById('focusCount').textContent=focusEvents;}});
+function finish(){
+ if(!started)return;started=false;clearInterval(timerHandle);
+ const name=document.getElementById('fullname').value.trim(), section=document.getElementById('section').value.trim();
+ document.getElementById('certName').textContent=name;document.getElementById('certSection').textContent=section;
+ show(processing);setTimeout(()=>show(reveal),2400);
+}
+document.getElementById('submitExam').addEventListener('click',()=>{
+ if(!document.querySelector('input[name="answer"]:checked')){alert('Please select an answer before submitting.');return;}
+ finish();
+});
+</script>
+</body>
+</html>
