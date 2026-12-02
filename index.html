@@ -218,7 +218,7 @@ function finish(){
   $('certName').textContent=$('fullname').value.trim();
   $('certSection').textContent=$('section').value.trim();
   show($('processing'));
-  setTimeout(()=>show($('reveal')),2400);
+  setTimeout(()=>show($('reveal')),5400);
 }
 $('submitExam').addEventListener('click',()=>{
   if(!document.querySelector('input[name="answer"]:checked')){$('err').textContent='Select an answer before you submit.';return;}
